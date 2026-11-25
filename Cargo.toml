@@ -154,6 +154,17 @@ codegen-units = 1
 
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 [patch.crates-io]
+# BEGIN port-kit framework overrides
+krilla = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/krilla" }
+hayro = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/hayro" }
+hayro-interpret = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/hayro-interpret" }
+hayro-syntax = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/hayro-syntax" }
+hayro-jbig2 = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/hayro-jbig2" }
+hayro-cmap = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/hayro-cmap" }
+hayro-postscript = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/hayro-postscript" }
+linesweeper = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/linesweeper" }
+vello_common = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/vello_common" }
+vello_cpu = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/vendor/vello_cpu" }
 ecolor = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
 emath = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
 epaint = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
@@ -169,6 +180,22 @@ eframe = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19
 egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
 egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+# END port-kit framework overrides
+# port-kit overridden: ecolor = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: emath = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: epaint = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui-winit = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui_glow = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui_extras = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: eframe = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+# port-kit overridden: winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
 
 # cl's app mode (craft-libs docs/development.md, "App workspaces"): every command selects these packages,
 # so egui, eframe and the craft crates resolve to one feature set and build once per target dir.
@@ -182,3 +209,62 @@ unset_env = ["FILMCRAFT_REQUIRE_WINRES", "CRAFT_FONTS_REQUIRED"]
 # whose main thread has 8 MiB. The UI integration tests need the same.
 set_env = { RUST_MIN_STACK = "8388608" }
 
+# BEGIN port-kit framework patch
+[patch."https://github.com/storytold/craft-libs"]
+craft-aaf = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/aaf" }
+craft-appkit = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/appkit" }
+craft-atomic = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/atomic" }
+craft-audio = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/audio" }
+craft-behavior = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/behavior" }
+craft-captions = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/captions" }
+craft-cfb = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/cfb" }
+craft-cloud-ui = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/cloud-ui" }
+craft-codepage = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/codepage" }
+craft-color = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/color" }
+craft-control-protocol = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/control-protocol" }
+craft-docpath = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/docpath" }
+craft-dpx = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/dpx" }
+craft-exr = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/exr" }
+craft-font-catalog = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/font-catalog" }
+craft-fonts-build = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/fonts-build" }
+craft-frame = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/frame" }
+craft-hdr = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/hdr" }
+craft-host = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/host" }
+craft-i18n = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/i18n" }
+craft-jpeg = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/jpeg" }
+craft-jsonrpc = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/jsonrpc" }
+craft-keymap = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/keymap" }
+craft-media = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/media" }
+craft-media-source = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/media-source" }
+craft-pdf = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/pdf" }
+craft-platform = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/platform" }
+craft-png = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/png" }
+craft-psd = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/psd" }
+craft-quit = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/quit" }
+craft-raw = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/raw" }
+craft-settings = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/settings" }
+craft-sniff = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/sniff" }
+craft-svg = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/svg" }
+craft-tga = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/tga" }
+craft-theme = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/theme" }
+craft-tiff = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/tiff" }
+craft-time = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/time" }
+craft-timeline = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/timeline" }
+craft-tracked = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/tracked" }
+craft-ui = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui" }
+craft-ui-canvas = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-canvas" }
+craft-ui-contract = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-contract" }
+craft-ui-macros = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-macros" }
+craft-ui-panels = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-panels" }
+craft-ui-patterns = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-patterns" }
+craft-ui-shell = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-shell" }
+craft-ui-widgets = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/ui-widgets" }
+craft-update = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/update" }
+craft-video = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/video" }
+craft-web-api = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/web-api" }
+craft-web-host = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/web-host" }
+craft-win32 = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/win32" }
+craft-window = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/window" }
+craft-xml = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/xml" }
+craft-y4m = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/y4m" }
+# END port-kit framework patch
