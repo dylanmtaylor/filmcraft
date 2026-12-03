@@ -216,6 +216,7 @@ craft-captions = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/
 craft-cfb = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/cfb" }
 craft-cloud-ui = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/cloud-ui" }
 craft-codepage = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/codepage" }
+craft-fcproj-format = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/fcproj-format" }
 craft-color = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/color" }
 craft-control-protocol = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/control-protocol" }
 craft-docpath = { path = "/var/home/dylan/Projects/filmcraft-port/trees/int-fw/crates/docpath" }
